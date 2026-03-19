@@ -1,0 +1,74 @@
+.form-card {
+  padding: 1rem;
+  display: grid;
+  gap: 0.9rem;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+h2 {
+  margin: 0;
+  font-size: 1.15rem;
+}
+
+header p {
+  margin: 0.2rem 0 0;
+  color: var(--tk-muted);
+  font-size: 0.84rem;
+}
+
+.back-link {
+  text-decoration: none;
+  padding: 0.43rem 0.68rem;
+}
+
+.grid-form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 0.8rem;
+}
+
+label {
+  display: grid;
+  gap: 0.34rem;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.col-2 {
+  grid-column: span 2;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.actions button {
+  padding: 0.58rem 0.85rem;
+}
+
+.error {
+  margin: 0;
+  color: #b42318;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 800px) {
+  .grid-form {
+    grid-template-columns: 1fr;
+  }
+
+  .col-2 {
+    grid-column: span 1;
+  }
+
+  header {
+    flex-direction: column;
+  }
+}

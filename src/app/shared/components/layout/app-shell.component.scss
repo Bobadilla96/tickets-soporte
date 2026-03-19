@@ -1,0 +1,183 @@
+.desk-shell {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.8rem;
+}
+
+.masthead {
+  padding: 0.75rem 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.brand-block {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--tk-accent);
+  color: #fff;
+  font-weight: 800;
+}
+
+.brand-kicker {
+  margin: 0;
+  color: var(--tk-muted);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.brand-block h1 {
+  margin: 0.1rem 0 0;
+  font-size: 1.1rem;
+}
+
+.mast-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.action-btn {
+  padding: 0.42rem 0.65rem;
+}
+
+.user-pill {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: 1px solid var(--tk-border);
+  border-radius: 12px;
+  padding: 0.22rem 0.4rem;
+  background: var(--tk-card);
+}
+
+.avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  background: var(--tk-text);
+  color: var(--tk-bg-1);
+  font-weight: 700;
+  font-size: 0.72rem;
+}
+
+.user-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.user-role {
+  color: var(--tk-muted);
+  font-size: 0.68rem;
+}
+
+.menu-bar {
+  padding: 0.55rem;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.menu-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.menu-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border: 1px solid var(--tk-border);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--tk-text);
+  padding: 0.33rem 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.menu-link.hide-item {
+  display: none;
+}
+
+.menu-link.active {
+  border-color: var(--tk-accent);
+  background: color-mix(in srgb, var(--tk-accent) 12%, transparent);
+}
+
+.menu-index {
+  font-size: 0.62rem;
+  opacity: 0.75;
+}
+
+.menu-badge {
+  border: 1px solid var(--tk-border);
+  border-radius: 999px;
+  padding: 0.05rem 0.45rem;
+  font-size: 0.68rem;
+}
+
+.status-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.status-entry {
+  border: 1px dashed var(--tk-border);
+  border-radius: 999px;
+  padding: 0.18rem 0.5rem;
+  font-size: 0.74rem;
+  color: var(--tk-muted);
+}
+
+.status-entry b {
+  color: var(--tk-text);
+  margin-left: 0.25rem;
+}
+
+.page-head {
+  padding: 0 0.2rem;
+}
+
+.head-kicker {
+  margin: 0;
+  color: var(--tk-muted);
+  font-size: 0.67rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.page-head h2 {
+  margin: 0.2rem 0 0;
+  font-size: 1.26rem;
+}
+
+.content {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .masthead {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .mast-actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+}

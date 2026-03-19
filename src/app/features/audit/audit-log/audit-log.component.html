@@ -1,0 +1,38 @@
+<section class="tk-card audit-card">
+  <header>
+    <div>
+      <h2>Auditoria global</h2>
+      <p>Historial consolidado de cambios en tickets.</p>
+    </div>
+    <a routerLink="/tickets" class="tk-btn-secondary back-link">Volver</a>
+  </header>
+
+  <input class="tk-input" type="search" [(ngModel)]="filterText" placeholder="Filtrar por ticket, usuario o accion" />
+
+  <div class="table-wrap" *ngIf="filteredEntries.length > 0; else noEntries">
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Ticket</th>
+          <th>Usuario</th>
+          <th>Accion</th>
+          <th>Cambio</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let entry of filteredEntries">
+          <td>{{ entry.timestamp | date: 'dd/MM/yyyy HH:mm:ss' }}</td>
+          <td><a class="tk-link" [routerLink]="['/tickets', entry.ticketId]">{{ entry.ticketId }}</a></td>
+          <td>{{ entry.userName }}</td>
+          <td>{{ actionText(entry) }}</td>
+          <td>{{ entry.oldValue || '-' }} -> {{ entry.newValue || '-' }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <ng-template #noEntries>
+    <p class="soft">No hay eventos para mostrar.</p>
+  </ng-template>
+</section>

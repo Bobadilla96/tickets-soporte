@@ -1,0 +1,29 @@
+<section class="tk-card sla-card">
+  <header>
+    <h2>Configuracion SLA</h2>
+    <p>Los cambios aplican solo a tickets nuevos. Los tickets existentes conservan su deadline.</p>
+  </header>
+
+  <p class="message" *ngIf="message">{{ message }}</p>
+
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>Prioridad</th>
+          <th>Primera respuesta (h)</th>
+          <th>Resolucion (h)</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let row of rows">
+          <td>{{ priorityLabels[row.priority] }}</td>
+          <td><input class="tk-input" type="number" min="1" [(ngModel)]="row.maxResponseHours" /></td>
+          <td><input class="tk-input" type="number" min="1" [(ngModel)]="row.maxResolutionHours" /></td>
+          <td><button type="button" class="tk-btn-secondary" (click)="saveRow(row)">Guardar</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>

@@ -1,0 +1,137 @@
+.board-page {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.board-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.board-header h2 {
+  margin: 0;
+}
+
+.board-header p {
+  margin: 0.2rem 0 0;
+  color: var(--tk-muted);
+}
+
+.back-link {
+  padding: 0.43rem 0.7rem;
+  text-decoration: none;
+}
+
+.board-message {
+  border: 1px solid #fda29b;
+  background: #fef3f2;
+  color: #b42318;
+  border-radius: 12px;
+  padding: 0.52rem 0.68rem;
+}
+
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(260px, 1fr));
+  gap: 0.7rem;
+  overflow: auto;
+  padding-bottom: 0.2rem;
+}
+
+.column {
+  padding: 0.72rem;
+  min-height: 420px;
+  border-style: dashed;
+}
+
+.column-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.56rem;
+}
+
+.column-header h3 {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.column-header span {
+  border-radius: 999px;
+  border: 1px solid var(--tk-border);
+  background: var(--tk-card);
+  padding: 0.1rem 0.56rem;
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.drop-zone {
+  display: grid;
+  gap: 0.55rem;
+  min-height: 320px;
+}
+
+.ticket-card {
+  border: 1px solid var(--tk-border);
+  border-radius: 14px;
+  background: var(--tk-card);
+  padding: 0.6rem;
+  display: grid;
+  gap: 0.45rem;
+  box-shadow: 0 10px 18px -18px rgba(16, 24, 40, 0.9);
+}
+
+.card-top {
+  display: grid;
+  gap: 0.2rem;
+}
+
+.card-top strong {
+  font-size: 0.88rem;
+  color: var(--tk-text);
+}
+
+.card-top small {
+  color: var(--tk-muted);
+  font-size: 0.73rem;
+}
+
+.card-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+  font-size: 0.78rem;
+  color: var(--tk-muted);
+}
+
+footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.73rem;
+  color: var(--tk-muted);
+}
+
+.mini {
+  padding: 0.24rem 0.5rem;
+  font-size: 0.74rem;
+}
+
+@media (max-width: 1100px) {
+  .board-grid {
+    grid-template-columns: repeat(2, minmax(280px, 1fr));
+  }
+}
+
+@media (max-width: 700px) {
+  .board-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .board-header {
+    flex-direction: column;
+  }
+}

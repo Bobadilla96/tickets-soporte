@@ -1,0 +1,83 @@
+<div class="login-wrap">
+  <div class="login-grid">
+    <section class="hero-pane tk-card">
+      <p class="hero-kicker">Mesa de Soporte</p>
+      <h1>Controla tickets, SLA y auditoria desde un solo panel</h1>
+      <p class="hero-copy">
+        Este entorno demo replica una operacion real de soporte con flujo completo de seguimiento, asignaciones y cumplimiento.
+      </p>
+
+      <div class="hero-metrics">
+        <article>
+          <strong>16</strong>
+          <span>Tickets activos</span>
+        </article>
+        <article>
+          <strong>4</strong>
+          <span>Estados de flujo</span>
+        </article>
+        <article>
+          <strong>24/7</strong>
+          <span>Monitor SLA</span>
+        </article>
+      </div>
+
+      <div class="hero-note">
+        <p>Ingresa con un rol demo para validar permisos y vistas.</p>
+      </div>
+    </section>
+
+    <section class="tk-card login-card">
+      <div class="card-header">
+        <p class="kicker">Acceso seguro</p>
+        <h2>Iniciar sesion</h2>
+      </div>
+
+      <div class="demo-grid">
+        <button
+          type="button"
+          class="demo-card"
+          *ngFor="let item of demoCredentials"
+          [ngClass]="{ active: isCredentialSelected(item) }"
+          (click)="fillCredential(item)"
+        >
+          <span class="demo-title">{{ item.label }}</span>
+          <span class="demo-role">{{ item.role }}</span>
+          <span class="demo-email">{{ item.email }}</span>
+        </button>
+      </div>
+
+      <form [formGroup]="form" (ngSubmit)="submit()" class="form-grid">
+        <label>
+          <span class="field-label">Email</span>
+          <input class="tk-input" type="email" formControlName="email" placeholder="usuario@demo.com" />
+          <small class="field-error" *ngIf="form.controls.email.touched && form.controls.email.invalid">Ingresa un email valido.</small>
+        </label>
+
+        <label>
+          <span class="field-label">Contrasena</span>
+          <div class="password-row">
+            <input
+              class="tk-input"
+              [type]="passwordVisible ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="******"
+            />
+            <button type="button" class="tk-btn-secondary pass-toggle" (click)="togglePasswordVisibility()">
+              {{ passwordVisible ? 'Ocultar' : 'Mostrar' }}
+            </button>
+          </div>
+          <small class="field-error" *ngIf="form.controls.password.touched && form.controls.password.invalid">
+            Minimo 6 caracteres.
+          </small>
+        </label>
+
+        <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+        <button type="submit" class="tk-btn-primary submit-btn" [disabled]="isLoading">
+          {{ isLoading ? 'Ingresando...' : 'Entrar al sistema' }}
+        </button>
+      </form>
+    </section>
+  </div>
+</div>

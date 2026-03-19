@@ -1,0 +1,48 @@
+<section class="board-page">
+  <header class="board-header">
+    <div>
+      <h2>Kanban de tickets</h2>
+      <p>Arrastra tickets entre columnas. Las transiciones invalidas se bloquean automaticamente.</p>
+    </div>
+    <a class="tk-btn-secondary back-link" routerLink="/tickets">Volver a lista</a>
+  </header>
+
+  <div class="board-message" *ngIf="message">{{ message }}</div>
+
+  <div class="board-grid">
+    <article class="column tk-card" *ngFor="let status of statuses">
+      <header class="column-header">
+        <h3>{{ statusLabels[status] }}</h3>
+        <span>{{ ticketsByStatus[status].length }}</span>
+      </header>
+
+      <div
+        cdkDropList
+        class="drop-zone"
+        [id]="dropListId(status)"
+        [cdkDropListData]="ticketsByStatus[status]"
+        [cdkDropListConnectedTo]="connectedDropLists"
+        (cdkDropListDropped)="onDrop($event, status)"
+      >
+        <article class="ticket-card" *ngFor="let ticket of ticketsByStatus[status]; trackBy: trackByTicket" cdkDrag>
+          <div class="card-top">
+            <strong>{{ ticket.title }}</strong>
+            <small>{{ ticket.id }}</small>
+          </div>
+
+          <div class="card-meta">
+            <app-priority-chip [priority]="ticket.priority"></app-priority-chip>
+            <span>{{ getAssignedName(ticket.assignedTo) }}</span>
+          </div>
+
+          <app-sla-badge [ticket]="ticket"></app-sla-badge>
+
+          <footer>
+            <span>{{ ticket.updatedAt | date: 'dd/MM HH:mm' }}</span>
+            <button type="button" class="tk-btn-secondary mini" (click)="goToDetail(ticket.id)">Ver</button>
+          </footer>
+        </article>
+      </div>
+    </article>
+  </div>
+</section>

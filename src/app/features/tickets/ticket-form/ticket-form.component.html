@@ -1,0 +1,67 @@
+<section class="tk-card form-card">
+  <header>
+    <div>
+      <h2>{{ isEditMode ? 'Editar ticket' : 'Crear ticket' }}</h2>
+      <p *ngIf="!isEditMode">Completa el formulario para registrar una incidencia.</p>
+      <p *ngIf="isEditMode">Actualiza estado, prioridad, categoria y asignacion segun tu rol.</p>
+    </div>
+
+    <a class="tk-btn-secondary back-link" routerLink="/tickets">Volver</a>
+  </header>
+
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" class="grid-form" *ngIf="!loading">
+    <label class="col-2">
+      <span>Titulo *</span>
+      <input class="tk-input" type="text" formControlName="title" placeholder="Resumen breve del problema" />
+      <small class="error" *ngIf="form.controls.title.touched && form.controls.title.invalid">Ingresa un titulo valido.</small>
+    </label>
+
+    <label class="col-2">
+      <span>Descripcion *</span>
+      <textarea class="tk-input" rows="5" formControlName="description" placeholder="Describe el contexto, impacto y pasos para reproducir"></textarea>
+      <small class="error" *ngIf="form.controls.description.touched && form.controls.description.invalid">
+        Minimo 20 caracteres.
+      </small>
+    </label>
+
+    <label>
+      <span>Categoria *</span>
+      <select class="tk-input" formControlName="category">
+        <option *ngFor="let category of categoryOptions" [value]="category">{{ categoryLabels[category] }}</option>
+      </select>
+    </label>
+
+    <label>
+      <span>Prioridad *</span>
+      <select class="tk-input" formControlName="priority">
+        <option *ngFor="let priority of priorityOptions" [value]="priority">{{ priorityLabels[priority] }}</option>
+      </select>
+    </label>
+
+    <label *ngIf="canManageAdvanced">
+      <span>Asignado a</span>
+      <select class="tk-input" formControlName="assignedTo">
+        <option value="">Sin asignar</option>
+        <option *ngFor="let agent of agents" [value]="agent.id">{{ agent.name }}</option>
+      </select>
+    </label>
+
+    <label *ngIf="canManageAdvanced">
+      <span>Estado</span>
+      <select class="tk-input" formControlName="status">
+        <option *ngFor="let status of statusOptions" [value]="status">{{ statusLabels[status] }}</option>
+      </select>
+    </label>
+
+    <label class="col-2">
+      <span>Tags (separados por coma)</span>
+      <input class="tk-input" type="text" formControlName="tagsText" placeholder="api, login, cliente" />
+    </label>
+
+    <footer class="actions col-2">
+      <button type="submit" class="tk-btn-primary">{{ isEditMode ? 'Guardar cambios' : 'Crear ticket' }}</button>
+    </footer>
+  </form>
+</section>

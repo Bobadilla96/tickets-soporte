@@ -1,0 +1,59 @@
+<div class="tk-shell desk-shell" *ngIf="user$ | async as user">
+  <header class="masthead tk-card">
+    <div class="brand-block">
+      <span class="brand-mark">SC</span>
+      <div>
+        <p class="brand-kicker">Support Control</p>
+        <h1>Tickets Center</h1>
+      </div>
+    </div>
+
+    <div class="mast-actions">
+      <button type="button" class="tk-btn-secondary action-btn" (click)="toggleTheme()">
+        {{ darkMode ? 'Light' : 'Dark' }}
+      </button>
+
+      <div class="user-pill">
+        <div class="avatar">{{ user.name.slice(0, 2).toUpperCase() }}</div>
+        <div>
+          <div class="user-name">{{ user.name }}</div>
+          <div class="user-role">{{ user.role.toUpperCase() }}</div>
+        </div>
+      </div>
+
+      <button type="button" class="tk-btn-secondary action-btn" (click)="logout()">Salir</button>
+    </div>
+  </header>
+
+  <nav class="menu-bar tk-card" *ngIf="statusCounts$ | async as counts">
+    <div class="menu-links">
+      <a
+        *ngFor="let item of menuItems"
+        class="menu-link"
+        [routerLink]="item.path"
+        routerLinkActive="active"
+        [class.hide-item]="!canAccess(user.role, item)"
+      >
+        <span class="menu-index">{{ item.icon }}</span>
+        <span>{{ item.label }}</span>
+        <span class="menu-badge" *ngIf="item.badge">{{ getBadgeCount(counts, item.badge) }}</span>
+      </a>
+    </div>
+
+    <div class="status-strip">
+      <span class="status-entry" *ngFor="let row of statusRows">
+        {{ row.label }}
+        <b>{{ counts[row.status] }}</b>
+      </span>
+    </div>
+  </nav>
+
+  <section class="page-head">
+    <p class="head-kicker">Panel operativo</p>
+    <h2>{{ pageTitle$ | async }}</h2>
+  </section>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

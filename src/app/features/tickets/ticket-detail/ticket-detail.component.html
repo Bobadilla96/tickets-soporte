@@ -1,0 +1,111 @@
+<section class="detail-page" *ngIf="ticket as current; else notFound">
+  <header class="detail-header tk-card">
+    <div>
+      <a routerLink="/tickets" class="tk-link">Volver al listado</a>
+      <h2>{{ current.title }}</h2>
+      <p>{{ current.id }} · {{ categoryLabels[current.category] }} · Creado {{ current.createdAt | date: 'dd/MM/yyyy HH:mm' }}</p>
+    </div>
+
+    <div class="chips">
+      <app-priority-chip [priority]="current.priority"></app-priority-chip>
+      <app-status-chip [status]="current.status"></app-status-chip>
+    </div>
+  </header>
+
+  <div class="detail-grid">
+    <article class="tk-card info-card">
+      <h3>Descripcion</h3>
+      <p>{{ current.description }}</p>
+
+      <div class="meta-grid">
+        <div><span>Asignado</span><strong>{{ getAssignedName(current.assignedTo) }}</strong></div>
+        <div><span>Actualizado</span><strong>{{ current.updatedAt | date: 'dd/MM/yyyy HH:mm' }}</strong></div>
+        <div><span>Tags</span><strong>{{ current.tags.join(', ') || 'Sin tags' }}</strong></div>
+      </div>
+
+      <app-countdown-timer [ticket]="current"></app-countdown-timer>
+
+      <p class="message" *ngIf="message">{{ message }}</p>
+
+      <div class="action-row" *ngIf="canOperate">
+        <button type="button" class="tk-btn-secondary" *ngIf="canTake(current)" (click)="takeTicket()">Tomar ticket</button>
+        <button type="button" class="tk-btn-secondary" *ngIf="current.status === 'abierto'" (click)="changeStatus('en_proceso')">Pasar a en proceso</button>
+        <button type="button" class="tk-btn-secondary" *ngIf="current.status === 'en_proceso'" (click)="changeStatus('resuelto')">Resolver</button>
+        <button type="button" class="tk-btn-secondary" *ngIf="current.status !== 'cerrado'" (click)="changeStatus('cerrado')">Cerrar</button>
+        <button type="button" class="tk-btn-secondary" (click)="openEdit()">Editar</button>
+        <button type="button" class="tk-btn-secondary danger" *ngIf="isAdmin" (click)="removeTicket()">Eliminar</button>
+      </div>
+
+      <div class="admin-row" *ngIf="canOperate">
+        <label>
+          <span>Reasignar a</span>
+          <select class="tk-input" [(ngModel)]="selectedAssignedTo" [ngModelOptions]="{ standalone: true }">
+            <option value="">Sin asignar</option>
+            <option *ngFor="let agent of agents" [value]="agent.id">{{ agent.name }}</option>
+          </select>
+        </label>
+        <button type="button" class="tk-btn-secondary" (click)="applyReassign()">Guardar asignacion</button>
+      </div>
+
+      <div class="admin-row" *ngIf="isAdmin">
+        <label>
+          <span>Cambiar prioridad</span>
+          <select class="tk-input" [(ngModel)]="selectedPriority" [ngModelOptions]="{ standalone: true }">
+            <option *ngFor="let priority of priorityOptions" [value]="priority">{{ priorityLabels[priority] }}</option>
+          </select>
+        </label>
+        <button type="button" class="tk-btn-secondary" (click)="applyPriority()">Aplicar prioridad</button>
+      </div>
+    </article>
+
+    <article class="tk-card comments-card">
+      <h3>Comentarios</h3>
+
+      <form [formGroup]="commentForm" (ngSubmit)="addComment()" class="comment-form">
+        <textarea class="tk-input" rows="3" formControlName="message" placeholder="Agrega contexto tecnico para el equipo"></textarea>
+        <small class="error" *ngIf="commentForm.controls.message.touched && commentForm.controls.message.invalid">Comentario invalido.</small>
+        <button class="tk-btn-primary" type="submit">Comentar</button>
+      </form>
+
+      <div class="comment-list" *ngIf="current.comments.length > 0; else noComments">
+        <article class="comment" *ngFor="let comment of current.comments">
+          <header>
+            <strong>{{ comment.userName }}</strong>
+            <span>{{ comment.timestamp | date: 'dd/MM HH:mm' }}</span>
+          </header>
+          <p>{{ comment.message }}</p>
+        </article>
+      </div>
+
+      <ng-template #noComments>
+        <p class="soft">Aun no hay comentarios registrados.</p>
+      </ng-template>
+    </article>
+  </div>
+
+  <article class="tk-card timeline-card">
+    <h3>Timeline de auditoria</h3>
+    <div class="timeline" *ngIf="auditEntries.length > 0; else noAudit">
+      <div class="timeline-item" *ngFor="let entry of auditEntries">
+        <div class="dot"></div>
+        <div>
+          <strong>{{ entry.userName }}</strong>
+          <p>{{ actionLabel(entry) }}</p>
+          <small>{{ entry.timestamp | date: 'dd/MM/yyyy HH:mm:ss' }}</small>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noAudit>
+      <p class="soft">Sin eventos para este ticket.</p>
+    </ng-template>
+  </article>
+</section>
+
+<ng-template #notFound>
+  <section class="tk-card not-found">
+    <h2>Ticket no encontrado</h2>
+    <p>El ticket {{ getTicketId() }} no existe o fue eliminado.</p>
+    <a routerLink="/tickets" class="tk-btn-secondary back-btn">Volver a tickets</a>
+  </section>
+</ng-template>

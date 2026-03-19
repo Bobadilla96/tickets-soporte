@@ -1,0 +1,68 @@
+.countdown {
+  display: grid;
+  gap: 0.3rem;
+  border: 2px solid;
+  border-radius: 10px;
+  padding: 0.34rem 0.52rem;
+}
+
+.countdown-main {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}
+
+.label {
+  font-size: 0.63rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  opacity: 0.8;
+}
+
+.countdown strong {
+  font-size: 0.77rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.progress {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.15);
+  overflow: hidden;
+}
+
+.progress-bar {
+  height: 100%;
+  background: currentColor;
+}
+
+.is-ok {
+  color: #065f46;
+  border-color: #059669;
+  background: #d9fbe8;
+}
+
+.is-risk {
+  color: #92400e;
+  border-color: #d97706;
+  background: #ffe8cc;
+}
+
+.is-breached {
+  color: #991b1b;
+  border-color: #dc2626;
+  background: #ffe2e2;
+  animation: pulse-border 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse-border {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.28);
+  }
+
+  50% {
+    box-shadow: 0 0 0 6px rgba(220, 38, 38, 0);
+  }
+}

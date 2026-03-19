@@ -1,0 +1,10 @@
+<div class="countdown" *ngIf="countdown$ | async as countdown" [ngClass]="statusClass(countdown.status)">
+  <div class="countdown-main">
+    <span class="label">SLA</span>
+    <strong>{{ countdown.label }}</strong>
+  </div>
+
+  <div class="progress" *ngIf="!compact">
+    <div class="progress-bar" [style.width.%]="countdown.progressPercent"></div>
+  </div>
+</div>
